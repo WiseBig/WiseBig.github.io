@@ -1535,3 +1535,104 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-bright);
         transform: translateY(-3px);
     }
 }
+
+/* =========================
+   Fullscreen Responsive Layout
+   전체 화면에서 콘텐츠 영역 자연스럽게 확장
+   ========================= */
+
+:root {
+    /* 화면 크기에 따라 최대 1900px까지 확장 */
+    --content-width: min(90vw, 1900px);
+}
+
+/* 네비게이션 좌우 여백 */
+.navbar {
+    padding-left: max(5%, calc((100% - var(--content-width)) / 2));
+    padding-right: max(5%, calc((100% - var(--content-width)) / 2));
+}
+
+/* 메인 히어로 영역 */
+.hero {
+    padding-left: max(5%, calc((100% - var(--content-width)) / 2));
+    padding-right: max(5%, calc((100% - var(--content-width)) / 2));
+}
+
+.hero-inner {
+    width: 100%;
+    max-width: var(--content-width);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(35px, 4vw, 85px);
+}
+
+/* 추천 게임 영역 */
+.featured-showcase {
+    width: 100%;
+    max-width: 760px;
+    left: clamp(0px, 2vw, 50px);
+}
+
+/* 각 콘텐츠 섹션 */
+.section {
+    padding-left: max(5%, calc((100% - var(--content-width)) / 2));
+    padding-right: max(5%, calc((100% - var(--content-width)) / 2));
+}
+
+/* 하단 푸터 */
+footer {
+    padding-left: max(5%, calc((100% - var(--content-width)) / 2));
+    padding-right: max(5%, calc((100% - var(--content-width)) / 2));
+}
+
+/* 큰 화면에서도 게임 카드 비율 유지 */
+.project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.portrait-project-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* 초광폭 모니터 */
+@media (min-width: 2000px) {
+    .hero {
+        min-height: 780px;
+    }
+
+    .project-grid,
+    .tool-grid {
+        gap: 26px;
+    }
+
+    .portrait-project-grid {
+        gap: 24px;
+    }
+
+    .project-info {
+        padding: 25px;
+    }
+}
+
+/* 기존 태블릿 / 모바일 반응형 유지 */
+@media (max-width: 1050px) {
+    .hero-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .featured-showcase {
+        left: 0;
+        max-width: 560px;
+    }
+
+    .project-grid,
+    .tool-grid,
+    .portrait-project-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
